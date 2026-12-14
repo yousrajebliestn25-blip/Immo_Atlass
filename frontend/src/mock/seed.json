@@ -1,0 +1,2037 @@
+{
+  "roles": [
+    {
+      "name": "Administrator",
+      "slug": "admin",
+      "description": "Full platform access and moderation."
+    },
+    {
+      "name": "Agency",
+      "slug": "agency",
+      "description": "Real estate agency or agent publishing listings."
+    },
+    {
+      "name": "Owner",
+      "slug": "owner",
+      "description": "Private owner selling or renting their property."
+    },
+    {
+      "name": "Client",
+      "slug": "client",
+      "description": "Buyer or tenant searching for a property."
+    }
+  ],
+  "cities": [
+    {
+      "name": {
+        "fr": "Casablanca",
+        "ar": "الدار البيضاء",
+        "en": "Casablanca"
+      },
+      "slug": "casablanca",
+      "region": {
+        "fr": "Casablanca-Settat",
+        "ar": "الدار البيضاء - سطات",
+        "en": "Casablanca-Settat"
+      },
+      "country_code": "MA",
+      "latitude": 33.5731,
+      "longitude": -7.5898
+    },
+    {
+      "name": {
+        "fr": "Marrakech",
+        "ar": "مراكش",
+        "en": "Marrakech"
+      },
+      "slug": "marrakech",
+      "region": {
+        "fr": "Marrakech-Safi",
+        "ar": "مراكش - آسفي",
+        "en": "Marrakech-Safi"
+      },
+      "country_code": "MA",
+      "latitude": 31.6295,
+      "longitude": -7.9811
+    },
+    {
+      "name": {
+        "fr": "Rabat",
+        "ar": "الرباط",
+        "en": "Rabat"
+      },
+      "slug": "rabat",
+      "region": {
+        "fr": "Rabat-Salé-Kénitra",
+        "ar": "الرباط - سلا - القنيطرة",
+        "en": "Rabat-Salé-Kénitra"
+      },
+      "country_code": "MA",
+      "latitude": 34.0209,
+      "longitude": -6.8416
+    },
+    {
+      "name": {
+        "fr": "Tanger",
+        "ar": "طنجة",
+        "en": "Tangier"
+      },
+      "slug": "tangier",
+      "region": {
+        "fr": "Tanger-Tétouan-Al Hoceïma",
+        "ar": "طنجة - تطوان - الحسيمة",
+        "en": "Tangier-Tetouan-Al Hoceima"
+      },
+      "country_code": "MA",
+      "latitude": 35.7595,
+      "longitude": -5.834
+    },
+    {
+      "name": {
+        "fr": "Agadir",
+        "ar": "أكادير",
+        "en": "Agadir"
+      },
+      "slug": "agadir",
+      "region": {
+        "fr": "Souss-Massa",
+        "ar": "سوس - ماسة",
+        "en": "Souss-Massa"
+      },
+      "country_code": "MA",
+      "latitude": 30.4278,
+      "longitude": -9.5981
+    },
+    {
+      "name": {
+        "fr": "Fès",
+        "ar": "فاس",
+        "en": "Fez"
+      },
+      "slug": "fes",
+      "region": {
+        "fr": "Fès-Meknès",
+        "ar": "فاس - مكناس",
+        "en": "Fez-Meknes"
+      },
+      "country_code": "MA",
+      "latitude": 34.0181,
+      "longitude": -5.0078
+    },
+    {
+      "name": {
+        "fr": "Bouskoura",
+        "ar": "بوسكورة",
+        "en": "Bouskoura"
+      },
+      "slug": "bouskoura",
+      "region": {
+        "fr": "Casablanca-Settat",
+        "ar": "الدار البيضاء - سطات",
+        "en": "Casablanca-Settat"
+      },
+      "country_code": "MA",
+      "latitude": 33.4489,
+      "longitude": -7.6486
+    },
+    {
+      "name": {
+        "fr": "Essaouira",
+        "ar": "الصويرة",
+        "en": "Essaouira"
+      },
+      "slug": "essaouira",
+      "region": {
+        "fr": "Marrakech-Safi",
+        "ar": "مراكش - آسفي",
+        "en": "Marrakech-Safi"
+      },
+      "country_code": "MA",
+      "latitude": 31.5085,
+      "longitude": -9.7595
+    }
+  ],
+  "features": [
+    {
+      "name": {
+        "fr": "Piscine",
+        "ar": "مسبح",
+        "en": "Swimming pool"
+      },
+      "slug": "swimming-pool",
+      "icon": "waves",
+      "category": "outdoor"
+    },
+    {
+      "name": {
+        "fr": "Jardin privatif",
+        "ar": "حديقة خاصة",
+        "en": "Private garden"
+      },
+      "slug": "garden",
+      "icon": "trees",
+      "category": "outdoor"
+    },
+    {
+      "name": {
+        "fr": "Terrasse",
+        "ar": "شرفة واسعة",
+        "en": "Terrace"
+      },
+      "slug": "terrace",
+      "icon": "sun",
+      "category": "outdoor"
+    },
+    {
+      "name": {
+        "fr": "Vue sur mer",
+        "ar": "إطلالة على البحر",
+        "en": "Sea view"
+      },
+      "slug": "sea-view",
+      "icon": "sailboat",
+      "category": "view"
+    },
+    {
+      "name": {
+        "fr": "Vue sur la montagne",
+        "ar": "إطلالة على الجبل",
+        "en": "Mountain view"
+      },
+      "slug": "mountain-view",
+      "icon": "mountain",
+      "category": "view"
+    },
+    {
+      "name": {
+        "fr": "Vue sur la ville",
+        "ar": "إطلالة على المدينة",
+        "en": "City view"
+      },
+      "slug": "city-view",
+      "icon": "building-2",
+      "category": "view"
+    },
+    {
+      "name": {
+        "fr": "Ascenseur",
+        "ar": "مصعد",
+        "en": "Elevator"
+      },
+      "slug": "elevator",
+      "icon": "arrow-up-down",
+      "category": "building"
+    },
+    {
+      "name": {
+        "fr": "Conciergerie",
+        "ar": "خدمة حراسة واستقبال",
+        "en": "Concierge"
+      },
+      "slug": "concierge",
+      "icon": "bell-ring",
+      "category": "building"
+    },
+    {
+      "name": {
+        "fr": "Parking en sous-sol",
+        "ar": "موقف سيارات تحت أرضي",
+        "en": "Underground parking"
+      },
+      "slug": "parking",
+      "icon": "car",
+      "category": "building"
+    },
+    {
+      "name": {
+        "fr": "Salle de sport",
+        "ar": "قاعة رياضة",
+        "en": "Gym"
+      },
+      "slug": "gym",
+      "icon": "dumbbell",
+      "category": "building"
+    },
+    {
+      "name": {
+        "fr": "Sécurité 24h/24",
+        "ar": "حراسة على مدار الساعة",
+        "en": "24/7 Security"
+      },
+      "slug": "security",
+      "icon": "shield-check",
+      "category": "security"
+    },
+    {
+      "name": {
+        "fr": "Visiophone",
+        "ar": "جهاز اتصال مرئي",
+        "en": "Video intercom"
+      },
+      "slug": "intercom",
+      "icon": "video",
+      "category": "security"
+    },
+    {
+      "name": {
+        "fr": "Résidence fermée",
+        "ar": "إقامة مغلقة ومحروسة",
+        "en": "Gated community"
+      },
+      "slug": "gated",
+      "icon": "lock-keyhole",
+      "category": "security"
+    },
+    {
+      "name": {
+        "fr": "Climatisation centralisée",
+        "ar": "تكييف مركزي",
+        "en": "Central air conditioning"
+      },
+      "slug": "air-conditioning",
+      "icon": "snowflake",
+      "category": "comfort"
+    },
+    {
+      "name": {
+        "fr": "Chauffage au sol",
+        "ar": "تدفئة أرضية",
+        "en": "Underfloor heating"
+      },
+      "slug": "heating",
+      "icon": "flame",
+      "category": "comfort"
+    },
+    {
+      "name": {
+        "fr": "Cuisine équipée",
+        "ar": "مطبخ مجهز",
+        "en": "Equipped kitchen"
+      },
+      "slug": "equipped-kitchen",
+      "icon": "chef-hat",
+      "category": "comfort"
+    },
+    {
+      "name": {
+        "fr": "Internet fibre optique",
+        "ar": "إنترنت بالألياف البصرية",
+        "en": "Fiber internet"
+      },
+      "slug": "fiber",
+      "icon": "wifi",
+      "category": "comfort"
+    },
+    {
+      "name": {
+        "fr": "Cheminée",
+        "ar": "مدفأة",
+        "en": "Fireplace"
+      },
+      "slug": "fireplace",
+      "icon": "flame-kindling",
+      "category": "comfort"
+    },
+    {
+      "name": {
+        "fr": "Hammam",
+        "ar": "حمّام مغربي",
+        "en": "Hammam"
+      },
+      "slug": "hammam",
+      "icon": "droplets",
+      "category": "comfort"
+    },
+    {
+      "name": {
+        "fr": "Double vitrage",
+        "ar": "نوافذ بزجاج مزدوج",
+        "en": "Double glazing"
+      },
+      "slug": "double-glazing",
+      "icon": "app-window",
+      "category": "comfort"
+    }
+  ],
+  "agencies": [
+    {
+      "name": "Atlas Prestige Immobilier",
+      "slug": "atlas-prestige",
+      "city": "casablanca",
+      "registration_number": "002145789000034",
+      "phone": "+212522364810",
+      "email": "contact@atlasprestige.ma",
+      "website": "https://atlasprestige.ma",
+      "address": {
+        "fr": "142, boulevard d'Anfa, Casablanca",
+        "ar": "142 شارع أنفا، الدار البيضاء",
+        "en": "142 Boulevard d'Anfa, Casablanca"
+      },
+      "is_verified": true,
+      "logo": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=300&q=80",
+      "description": {
+        "fr": "La référence casablancaise des appartements et villas haut de gamme à Anfa, Gauthier et Aïn Diab depuis 2009.",
+        "ar": "المرجع في الدار البيضاء للشقق والفيلات الراقية بأحياء أنفا وغوتييه وعين الذياب منذ سنة 2009.",
+        "en": "Casablanca's reference for premium apartments and villas in Anfa, Gauthier and Ain Diab since 2009."
+      }
+    },
+    {
+      "name": "Palmeraie Estates",
+      "slug": "palmeraie-estates",
+      "city": "marrakech",
+      "registration_number": "001987456000071",
+      "phone": "+212524437215",
+      "email": "hello@palmeraie-estates.ma",
+      "website": "https://palmeraie-estates.ma",
+      "address": {
+        "fr": "Avenue Mohammed VI, Hivernage, Marrakech",
+        "ar": "شارع محمد السادس، الحي الشتوي، مراكش",
+        "en": "Avenue Mohammed VI, Hivernage, Marrakech"
+      },
+      "is_verified": true,
+      "logo": "https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=300&q=80",
+      "description": {
+        "fr": "Villas de prestige et riads à la Palmeraie, sur la route de l'Ourika et à Amelkis.",
+        "ar": "فيلات فاخرة ورياضات بالنخيل وطريق أوريكا وأملكيس.",
+        "en": "Luxury villas and riads across the Palmeraie, Route de l'Ourika and Amelkis."
+      }
+    },
+    {
+      "name": "Capitale Habitat",
+      "slug": "capitale-habitat",
+      "city": "rabat",
+      "registration_number": "003365120000018",
+      "phone": "+212537771904",
+      "email": "agence@capitalehabitat.ma",
+      "website": "https://capitalehabitat.ma",
+      "address": {
+        "fr": "27, avenue de France, Agdal, Rabat",
+        "ar": "27 شارع فرنسا، أكدال، الرباط",
+        "en": "27 Avenue de France, Agdal, Rabat"
+      },
+      "is_verified": false,
+      "logo": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80",
+      "description": {
+        "fr": "Vente et location résidentielles à Souissi, Agdal et Hay Riad, au service des familles et des diplomates.",
+        "ar": "بيع وكراء العقارات السكنية بالسويسي وأكدال وحي الرياض، في خدمة العائلات والدبلوماسيين.",
+        "en": "Residential sales and rentals in Souissi, Agdal and Hay Riad for families and diplomats."
+      }
+    }
+  ],
+  "users": [
+    {
+      "name": "Nadia Benjelloun",
+      "email": "admin@immo.ma",
+      "role": "admin",
+      "phone": "+212661000001",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&h=256&q=80"
+    },
+    {
+      "name": "Karim Alaoui",
+      "email": "karim@atlasprestige.ma",
+      "role": "agency",
+      "agency": "atlas-prestige",
+      "owns_agency": true,
+      "phone": "+212661245890",
+      "whatsapp": "+212661245890",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80"
+    },
+    {
+      "name": "Sofia Lahlou",
+      "email": "sofia@atlasprestige.ma",
+      "role": "agency",
+      "agency": "atlas-prestige",
+      "phone": "+212662318744",
+      "whatsapp": "+212662318744",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=256&h=256&q=80"
+    },
+    {
+      "name": "Leila Chraibi",
+      "email": "leila@palmeraie-estates.ma",
+      "role": "agency",
+      "agency": "palmeraie-estates",
+      "owns_agency": true,
+      "phone": "+212670552210",
+      "whatsapp": "+212670552210",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=256&h=256&q=80"
+    },
+    {
+      "name": "Omar Berrada",
+      "email": "omar@capitalehabitat.ma",
+      "role": "agency",
+      "agency": "capitale-habitat",
+      "owns_agency": true,
+      "phone": "+212663907415",
+      "whatsapp": "+212663907415",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&h=256&q=80"
+    },
+    {
+      "name": "Youssef El Amrani",
+      "email": "youssef@gmail.com",
+      "role": "owner",
+      "phone": "+212654781236",
+      "whatsapp": "+212654781236",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=256&h=256&q=80"
+    },
+    {
+      "name": "Claire Dumont",
+      "email": "claire.dumont@outlook.fr",
+      "role": "owner",
+      "phone": "+33612457890",
+      "whatsapp": "+33612457890",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80"
+    },
+    {
+      "name": "Imane Tazi",
+      "email": "imane@gmail.com",
+      "role": "client",
+      "phone": "+212677123456",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80"
+    },
+    {
+      "name": "Mehdi Squalli",
+      "email": "mehdi.squalli@gmail.com",
+      "role": "client",
+      "phone": "+212668334512",
+      "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&h=256&q=80"
+    }
+  ],
+  "properties": [
+    {
+      "reference": "IMM-2026-004200",
+      "title": {
+        "fr": "Appartement lumineux de 3 chambres avec terrasse à Gauthier",
+        "ar": "شقة مضيئة بثلاث غرف نوم وشرفة في حي غوتييه",
+        "en": "Bright 3-bedroom apartment with terrace in Gauthier"
+      },
+      "description": {
+        "fr": "Situé dans une rue calme et arborée, à deux minutes du boulevard Ghandi, cet appartement de construction récente offre un vaste double séjour ouvrant sur une terrasse de 25 m² plein sud. La suite parentale dispose d'un dressing et d'une douche à l'italienne. Résidence avec concierge, deux ascenseurs et parking en sous-sol.",
+        "ar": "تقع هذه الشقة الحديثة البناء في شارع هادئ تظلله الأشجار، على بعد دقيقتين من شارع غاندي، وتتميز بصالون مزدوج فسيح ينفتح على شرفة مساحتها 25 م² موجهة نحو الجنوب. يضم الجناح الرئيسي غرفة ملابس ودوشاً على الطراز الإيطالي. الإقامة مزودة بحارس ومصعدين وموقف سيارات تحت أرضي.",
+        "en": "Set on a quiet tree-lined street two minutes from Boulevard Ghandi, this recently built apartment offers a generous double living room that opens onto a 25 m² south-facing terrace. The master suite has a walk-in dressing room and Italian shower. Residence with concierge, two elevators and underground parking."
+      },
+      "transaction_type": "sale",
+      "property_type": "apartment",
+      "price": 2850000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 142,
+      "land_area": null,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floor": 4,
+      "year_built": 2019,
+      "parking_spaces": 1,
+      "is_furnished": false,
+      "city": "casablanca",
+      "neighborhood": {
+        "fr": "Gauthier",
+        "ar": "غوتييه",
+        "en": "Gauthier"
+      },
+      "address": {
+        "fr": "Gauthier, Casablanca",
+        "ar": "غوتييه، الدار البيضاء",
+        "en": "Gauthier, Casablanca"
+      },
+      "latitude": 33.5893,
+      "longitude": -7.6302,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": true,
+      "rejection_reason": null,
+      "lister": "karim@atlasprestige.ma",
+      "features": [
+        "terrace",
+        "elevator",
+        "concierge",
+        "parking",
+        "air-conditioning",
+        "equipped-kitchen",
+        "double-glazing"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 1,
+      "views_count": 120
+    },
+    {
+      "reference": "IMM-2026-004201",
+      "title": {
+        "fr": "Villa contemporaine vue mer avec piscine à débordement à Aïn Diab",
+        "ar": "فيلا عصرية مطلة على البحر بمسبح لا متناهٍ في عين الذياب",
+        "en": "Contemporary sea-view villa with infinity pool in Ain Diab"
+      },
+      "description": {
+        "fr": "Villa d'architecte à quelques pas de la Corniche, dont les baies vitrées toute hauteur encadrent une vue imprenable sur l'Atlantique. Cinq chambres avec salle de bains privative, salle de cinéma, hammam traditionnel et piscine à débordement de 14 mètres dans un jardin paysager. Maison entièrement domotisée et rue gardée 24h/24.",
+        "ar": "فيلا بتصميم معماري متميز على بعد خطوات من الكورنيش، بواجهات زجاجية ممتدة من الأرض إلى السقف تمنح إطلالة مفتوحة على المحيط الأطلسي. خمس غرف نوم بحمامات خاصة، وقاعة سينما، وحمّام تقليدي، ومسبح لا متناهٍ بطول 14 متراً وسط حدائق منسقة. منزل ذكي بالكامل في شارع محروس على مدار الساعة.",
+        "en": "An architect-designed villa a short walk from the Corniche, with floor-to-ceiling glazing framing uninterrupted Atlantic views. Five en-suite bedrooms, a cinema room, traditional hammam and a 14-metre infinity pool set in landscaped gardens. Fully automated home and 24/7 guarded street."
+      },
+      "transaction_type": "sale",
+      "property_type": "villa",
+      "price": 12500000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 480,
+      "land_area": 950,
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "floor": null,
+      "year_built": 2021,
+      "parking_spaces": 3,
+      "is_furnished": false,
+      "city": "casablanca",
+      "neighborhood": {
+        "fr": "Aïn Diab",
+        "ar": "عين الذياب",
+        "en": "Ain Diab"
+      },
+      "address": {
+        "fr": "Aïn Diab, Casablanca",
+        "ar": "عين الذياب، الدار البيضاء",
+        "en": "Ain Diab, Casablanca"
+      },
+      "latitude": 33.5935,
+      "longitude": -7.6795,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": true,
+      "rejection_reason": null,
+      "lister": "karim@atlasprestige.ma",
+      "features": [
+        "swimming-pool",
+        "garden",
+        "sea-view",
+        "security",
+        "air-conditioning",
+        "heating",
+        "equipped-kitchen",
+        "hammam",
+        "fiber"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 6,
+      "views_count": 257
+    },
+    {
+      "reference": "IMM-2026-004202",
+      "title": {
+        "fr": "Appartement meublé de 2 chambres près du Twin Center",
+        "ar": "شقة مفروشة بغرفتي نوم قرب التوين سنتر",
+        "en": "Furnished 2-bedroom flat near Twin Center"
+      },
+      "description": {
+        "fr": "Appartement meublé clé en main au cœur du Maârif, idéal pour les professionnels. Séjour et cuisine ouverte, deux chambres avec placards intégrés et balcon donnant sur le boulevard. À pied du Twin Center, de la ligne T1 du tramway et de la navette du Morocco Mall.",
+        "ar": "شقة مفروشة وجاهزة للسكن في قلب حي المعاريف، مثالية للأطر والمهنيين. صالون بمطبخ مفتوح، وغرفتا نوم بخزائن مدمجة، وشرفة تطل على الشارع. على مسافة قريبة سيراً من التوين سنتر والخط T1 للترامواي وحافلة موروكو مول.",
+        "en": "Turnkey furnished apartment in the heart of Maârif, ideal for professionals. Open-plan living and kitchen, two bedrooms with fitted wardrobes, and a balcony overlooking the boulevard. Walking distance to the Twin Center, tram line T1 and Morocco Mall shuttle."
+      },
+      "transaction_type": "rent",
+      "property_type": "apartment",
+      "price": 13500,
+      "currency": "MAD",
+      "rent_period": "month",
+      "surface_area": 98,
+      "land_area": null,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floor": 6,
+      "year_built": 2016,
+      "parking_spaces": 1,
+      "is_furnished": true,
+      "city": "casablanca",
+      "neighborhood": {
+        "fr": "Maârif",
+        "ar": "المعاريف",
+        "en": "Maârif"
+      },
+      "address": {
+        "fr": "Maârif, Casablanca",
+        "ar": "المعاريف، الدار البيضاء",
+        "en": "Maârif, Casablanca"
+      },
+      "latitude": 33.5808,
+      "longitude": -7.6338,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "sofia@atlasprestige.ma",
+      "features": [
+        "elevator",
+        "parking",
+        "air-conditioning",
+        "equipped-kitchen",
+        "fiber",
+        "intercom"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 11,
+      "views_count": 394
+    },
+    {
+      "reference": "IMM-2026-004203",
+      "title": {
+        "fr": "Plateau de bureaux de grand standing à Casablanca Finance City",
+        "ar": "طابق مكاتب من الفئة الممتازة في القطب المالي للدار البيضاء",
+        "en": "Grade-A office floor at Casablanca Finance City"
+      },
+      "description": {
+        "fr": "Plateau de 310 m² entièrement aménagé dans une tour certifiée LEED à CFC, livré avec salles de réunion, bureau de direction et open space pour 35 personnes. Faux planchers, climatisation VRV et six places de parking réservées. Éligible aux avantages du statut CFC.",
+        "ar": "مساحة مكتبية بمساحة 310 م² مجهزة بالكامل في برج حاصل على شهادة LEED بالقطب المالي، تُسلَّم مع قاعات اجتماعات وجناح للإدارة وفضاء عمل مفتوح يتسع لـ35 شخصاً. أرضيات مرتفعة، وتكييف بنظام VRV، وستة مواقف سيارات محجوزة. تستفيد من امتيازات صفة القطب المالي.",
+        "en": "A fully fitted 310 m² office plate in a LEED-certified tower at CFC, delivered with meeting rooms, an executive suite and open-plan workspace for 35 people. Raised floors, VRV air conditioning and six reserved parking spaces. Eligible for CFC status benefits."
+      },
+      "transaction_type": "rent",
+      "property_type": "commercial",
+      "price": 48000,
+      "currency": "MAD",
+      "rent_period": "month",
+      "surface_area": 310,
+      "land_area": null,
+      "bedrooms": null,
+      "bathrooms": 2,
+      "floor": 9,
+      "year_built": 2020,
+      "parking_spaces": 6,
+      "is_furnished": false,
+      "city": "casablanca",
+      "neighborhood": {
+        "fr": "Casa Finance City",
+        "ar": "القطب المالي للدار البيضاء",
+        "en": "Casa Finance City"
+      },
+      "address": {
+        "fr": "Casa Finance City, Casablanca",
+        "ar": "القطب المالي للدار البيضاء، الدار البيضاء",
+        "en": "Casa Finance City, Casablanca"
+      },
+      "latitude": 33.5562,
+      "longitude": -7.6618,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": true,
+      "rejection_reason": null,
+      "lister": "sofia@atlasprestige.ma",
+      "features": [
+        "elevator",
+        "concierge",
+        "parking",
+        "security",
+        "air-conditioning",
+        "fiber"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 16,
+      "views_count": 531
+    },
+    {
+      "reference": "IMM-2026-004204",
+      "title": {
+        "fr": "Penthouse avec vue panoramique sur l'océan à Anfa",
+        "ar": "بنتهاوس بإطلالة بانورامية على المحيط في أنفا",
+        "en": "Penthouse with panoramic ocean view in Anfa"
+      },
+      "description": {
+        "fr": "Penthouse au dernier étage avec terrasse périphérique de 120 m² et accès privé par ascenseur. Quatre chambres, dont une suite parentale avec salle de bains face à l'océan. Résidence avec salle de sport, spa et conciergerie 24h/24 à Anfa Supérieur.",
+        "ar": "بنتهاوس في الطابق الأخير بشرفة محيطة مساحتها 120 م² ومصعد خاص. أربع غرف نوم، من بينها جناح رئيسي بحمام يواجه المحيط. إقامة بأنفا العليا توفر قاعة رياضة ومنتجعاً صحياً وخدمة استقبال على مدار الساعة.",
+        "en": "Top-floor penthouse with a 120 m² wraparound terrace and private lift access. Four bedrooms including a master suite with ocean-facing bath. Residence with gym, spa and 24-hour concierge in Anfa Supérieur."
+      },
+      "transaction_type": "sale",
+      "property_type": "apartment",
+      "price": 6900000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 265,
+      "land_area": null,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "floor": 11,
+      "year_built": 2022,
+      "parking_spaces": 2,
+      "is_furnished": false,
+      "city": "casablanca",
+      "neighborhood": {
+        "fr": "Anfa",
+        "ar": "أنفا",
+        "en": "Anfa"
+      },
+      "address": {
+        "fr": "Anfa, Casablanca",
+        "ar": "أنفا، الدار البيضاء",
+        "en": "Anfa, Casablanca"
+      },
+      "latitude": 33.588,
+      "longitude": -7.66,
+      "status": "sold",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "karim@atlasprestige.ma",
+      "features": [
+        "terrace",
+        "sea-view",
+        "city-view",
+        "elevator",
+        "concierge",
+        "parking",
+        "gym",
+        "air-conditioning",
+        "heating"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 21,
+      "views_count": 668
+    },
+    {
+      "reference": "IMM-2026-004205",
+      "title": {
+        "fr": "Villa neuve avec jardin à Bouskoura Golf City",
+        "ar": "فيلا جديدة بحديقة في بوسكورة غولف سيتي",
+        "en": "New villa with garden in Bouskoura Golf City"
+      },
+      "description": {
+        "fr": "Villa récente dans la résidence fermée Bouskoura Golf City, en lisière de forêt. Quatre chambres, double salon ouvrant sur le jardin, piscine privée et garage deux voitures. À 20 minutes du centre de Casablanca et 15 minutes de l'aéroport Mohammed V.",
+        "ar": "فيلا حديثة داخل الإقامة المغلقة بوسكورة غولف سيتي على مشارف الغابة. أربع غرف نوم، وصالون مزدوج ينفتح على الحديقة، ومسبح خاص ومرآب لسيارتين. على بعد 20 دقيقة من وسط الدار البيضاء و15 دقيقة من مطار محمد الخامس.",
+        "en": "Recently built villa in the gated Bouskoura Golf City, on the edge of the forest. Four bedrooms, a double living room opening onto the garden, private pool and two-car garage. 20 minutes from central Casablanca and 15 minutes from Mohammed V airport."
+      },
+      "transaction_type": "sale",
+      "property_type": "villa",
+      "price": 6750000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 360,
+      "land_area": 700,
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "floor": null,
+      "year_built": 2023,
+      "parking_spaces": 2,
+      "is_furnished": false,
+      "city": "bouskoura",
+      "neighborhood": {
+        "fr": "Golf City",
+        "ar": "غولف سيتي",
+        "en": "Golf City"
+      },
+      "address": {
+        "fr": "Golf City, Bouskoura",
+        "ar": "غولف سيتي، بوسكورة",
+        "en": "Golf City, Bouskoura"
+      },
+      "latitude": 33.4502,
+      "longitude": -7.652,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "youssef@gmail.com",
+      "features": [
+        "swimming-pool",
+        "garden",
+        "gated",
+        "security",
+        "air-conditioning",
+        "equipped-kitchen"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 26,
+      "views_count": 805
+    },
+    {
+      "reference": "IMM-2026-004206",
+      "title": {
+        "fr": "Domaine à la Palmeraie avec piscine, oliveraie et logement du personnel",
+        "ar": "ضيعة في النخيل بمسبح وبستان زيتون ومسكن للخدم",
+        "en": "Palmeraie estate with pool, olive grove and staff quarters"
+      },
+      "description": {
+        "fr": "Domaine confidentiel à la Palmeraie sur un demi-hectare de palmiers et d'oliviers centenaires, avec vue sur l'Atlas. Six suites, piscine de 20 mètres avec pool house, logement indépendant pour le personnel et hammam traditionnel. Vendu entièrement meublé, avec des finitions issues de l'artisanat marocain sur mesure.",
+        "ar": "ضيعة هادئة في النخيل على مساحة نصف هكتار من أشجار النخيل والزيتون المعمرة، بإطلالة على جبال الأطلس. ستة أجنحة، ومسبح بطول 20 متراً مع جناح للاستراحة، ومسكن مستقل للخدم، وحمّام تقليدي. تُباع مفروشة بالكامل بلمسات من الصناعة التقليدية المغربية المصممة خصيصاً.",
+        "en": "A secluded Palmeraie estate set on half a hectare of mature palms and olive trees with Atlas Mountain views. Six suites, a 20-metre pool with pool house, separate staff quarters and a traditional hammam. Sold fully furnished with bespoke Moroccan craftsmanship."
+      },
+      "transaction_type": "sale",
+      "property_type": "villa",
+      "price": 9800000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 620,
+      "land_area": 5000,
+      "bedrooms": 6,
+      "bathrooms": 6,
+      "floor": null,
+      "year_built": 2014,
+      "parking_spaces": 4,
+      "is_furnished": true,
+      "city": "marrakech",
+      "neighborhood": {
+        "fr": "Palmeraie",
+        "ar": "النخيل",
+        "en": "Palmeraie"
+      },
+      "address": {
+        "fr": "Palmeraie, Marrakech",
+        "ar": "النخيل، مراكش",
+        "en": "Palmeraie, Marrakech"
+      },
+      "latitude": 31.6718,
+      "longitude": -7.9702,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": true,
+      "rejection_reason": null,
+      "lister": "leila@palmeraie-estates.ma",
+      "features": [
+        "swimming-pool",
+        "garden",
+        "mountain-view",
+        "security",
+        "gated",
+        "air-conditioning",
+        "fireplace",
+        "hammam",
+        "equipped-kitchen"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 31,
+      "views_count": 942
+    },
+    {
+      "reference": "IMM-2026-004207",
+      "title": {
+        "fr": "Riad restauré avec terrasse panoramique dans la Médina",
+        "ar": "رياض مرمَّم بسطح بانورامي في المدينة العتيقة",
+        "en": "Restored riad with rooftop terrace in the Médina"
+      },
+      "description": {
+        "fr": "Riad de cinq suites restauré avec soin : zellige, tadelakt et plafonds en cèdre sculpté autour d'un patio avec bassin. Terrasse sur le toit avec vue sur la Koutoubia. Actuellement exploité en maison d'hôtes avec un excellent taux d'occupation ; vendu meublé avec sa licence.",
+        "ar": "رياض بخمسة أجنحة رُمِّم بعناية فائقة، يزينه الزليج والتادلاكت وأسقف من خشب الأرز المنقوش حول فناء يتوسطه حوض سباحة صغير. سطح يطل على صومعة الكتبية. يُستغل حالياً كدار ضيافة بنسبة إشغال مرتفعة، ويُباع بأثاثه ورخصته.",
+        "en": "Five-suite riad meticulously restored with zellige, tadelakt and carved cedar ceilings around a courtyard plunge pool. Rooftop terrace with views over the Koutoubia. Currently operating as a guesthouse with strong occupancy; sold with furniture and licence."
+      },
+      "transaction_type": "sale",
+      "property_type": "riad",
+      "price": 4200000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 310,
+      "land_area": 180,
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "floor": null,
+      "year_built": 1890,
+      "parking_spaces": 0,
+      "is_furnished": true,
+      "city": "marrakech",
+      "neighborhood": {
+        "fr": "Médina",
+        "ar": "المدينة العتيقة",
+        "en": "Médina"
+      },
+      "address": {
+        "fr": "Médina, Marrakech",
+        "ar": "المدينة العتيقة، مراكش",
+        "en": "Médina, Marrakech"
+      },
+      "latitude": 31.6302,
+      "longitude": -7.9893,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "leila@palmeraie-estates.ma",
+      "features": [
+        "terrace",
+        "swimming-pool",
+        "air-conditioning",
+        "fireplace",
+        "hammam",
+        "fiber"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 36,
+      "views_count": 1079
+    },
+    {
+      "reference": "IMM-2026-004208",
+      "title": {
+        "fr": "Appartement de luxe de 2 chambres à l'Hivernage",
+        "ar": "شقة فاخرة بغرفتي نوم في الحي الشتوي",
+        "en": "Luxury 2-bedroom apartment in Hivernage"
+      },
+      "description": {
+        "fr": "Appartement élégant dans une résidence sécurisée avec piscine et jardins communs, à quelques pas du Théâtre Royal et de l'avenue Mohammed VI. Deux chambres avec salle de bains privative, cuisine entièrement équipée et balcon avec vue sur l'Atlas.",
+        "ar": "شقة أنيقة في إقامة محروسة تضم مسبحاً وحدائق مشتركة، على بعد خطوات من المسرح الملكي وشارع محمد السادس. غرفتا نوم بحمام خاص لكل منهما، ومطبخ مجهز بالكامل، وشرفة تطل على جبال الأطلس.",
+        "en": "Elegant apartment in a secure residence with shared pool and gardens, a few steps from the Royal Theatre and Avenue Mohammed VI. Two en-suite bedrooms, fully equipped kitchen and balcony with Atlas view."
+      },
+      "transaction_type": "rent",
+      "property_type": "apartment",
+      "price": 16000,
+      "currency": "MAD",
+      "rent_period": "month",
+      "surface_area": 125,
+      "land_area": null,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floor": 2,
+      "year_built": 2018,
+      "parking_spaces": 1,
+      "is_furnished": true,
+      "city": "marrakech",
+      "neighborhood": {
+        "fr": "Hivernage",
+        "ar": "الحي الشتوي",
+        "en": "Hivernage"
+      },
+      "address": {
+        "fr": "Hivernage, Marrakech",
+        "ar": "الحي الشتوي، مراكش",
+        "en": "Hivernage, Marrakech"
+      },
+      "latitude": 31.6242,
+      "longitude": -8.0118,
+      "status": "rented",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "leila@palmeraie-estates.ma",
+      "features": [
+        "swimming-pool",
+        "garden",
+        "security",
+        "air-conditioning",
+        "elevator",
+        "parking"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 41,
+      "views_count": 1216
+    },
+    {
+      "reference": "IMM-2026-004209",
+      "title": {
+        "fr": "Villa familiale avec jardin sur la route de l'Ourika",
+        "ar": "فيلا عائلية بحديقة على طريق أوريكا",
+        "en": "Family villa with garden on Route de l'Ourika"
+      },
+      "description": {
+        "fr": "Grande villa familiale à dix minutes de la ville, proche des écoles internationales. Quatre suites, piscine chauffée, jardin arboré et parking couvert. Location longue durée, disponible à partir de janvier.",
+        "ar": "فيلا عائلية رحبة على بعد عشر دقائق من المدينة وقريبة من المدارس الدولية. أربعة أجنحة، ومسبح مدفأ، وحديقة مكتملة النمو، وموقف سيارات مغطى. للكراء طويل الأمد ابتداءً من شهر يناير.",
+        "en": "Spacious family villa ten minutes from the city, close to international schools. Four suites, a heated pool, mature garden and covered parking. Long-term rental, available from January."
+      },
+      "transaction_type": "rent",
+      "property_type": "villa",
+      "price": 32000,
+      "currency": "MAD",
+      "rent_period": "month",
+      "surface_area": 380,
+      "land_area": 2200,
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "floor": null,
+      "year_built": 2017,
+      "parking_spaces": 2,
+      "is_furnished": true,
+      "city": "marrakech",
+      "neighborhood": {
+        "fr": "Route de l'Ourika",
+        "ar": "طريق أوريكا",
+        "en": "Route de l'Ourika"
+      },
+      "address": {
+        "fr": "Route de l'Ourika, Marrakech",
+        "ar": "طريق أوريكا، مراكش",
+        "en": "Route de l'Ourika, Marrakech"
+      },
+      "latitude": 31.5705,
+      "longitude": -7.9498,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "leila@palmeraie-estates.ma",
+      "features": [
+        "swimming-pool",
+        "garden",
+        "mountain-view",
+        "security",
+        "air-conditioning",
+        "fireplace"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 46,
+      "views_count": 1353
+    },
+    {
+      "reference": "IMM-2026-004210",
+      "title": {
+        "fr": "Riad d'hôtes à rénover près de Bab Doukkala",
+        "ar": "رياض للضيافة قابل للترميم قرب باب دكالة",
+        "en": "Guesthouse riad to renovate near Bab Doukkala"
+      },
+      "description": {
+        "fr": "Riad traditionnel autour d'un grand patio planté d'orangers, à quelques pas de Bab Doukkala et accessible en voiture. Six chambres sur deux niveaux, boiseries d'origine et vaste terrasse. Des travaux de rafraîchissement sont à prévoir ; fort potentiel en maison d'hôtes.",
+        "ar": "رياض تقليدي يحيط بفناء واسع مغروس بأشجار البرتقال، على بعد خطوات من باب دكالة مع إمكانية الوصول بالسيارة. ست غرف على مستويين، وأعمال خشبية أصلية وسطح فسيح. يحتاج إلى أشغال تجديد، وله مؤهلات كبيرة كدار للضيافة.",
+        "en": "Traditional riad around a large patio planted with orange trees, steps from Bab Doukkala and reachable by car. Six bedrooms over two floors, original woodwork and a wide rooftop terrace. Needs some refreshing; strong potential as a guesthouse."
+      },
+      "transaction_type": "sale",
+      "property_type": "riad",
+      "price": 3100000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 290,
+      "land_area": 210,
+      "bedrooms": 6,
+      "bathrooms": 4,
+      "floor": null,
+      "year_built": 1920,
+      "parking_spaces": 0,
+      "is_furnished": false,
+      "city": "marrakech",
+      "neighborhood": {
+        "fr": "Bab Doukkala",
+        "ar": "باب دكالة",
+        "en": "Bab Doukkala"
+      },
+      "address": {
+        "fr": "Bab Doukkala, Marrakech",
+        "ar": "باب دكالة، مراكش",
+        "en": "Bab Doukkala, Marrakech"
+      },
+      "latitude": 31.6339,
+      "longitude": -7.9968,
+      "status": "available",
+      "moderation_status": "pending",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "leila@palmeraie-estates.ma",
+      "features": [
+        "terrace",
+        "fireplace",
+        "hammam"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 51,
+      "views_count": 1490
+    },
+    {
+      "reference": "IMM-2026-004211",
+      "title": {
+        "fr": "Villa dans le quartier des ambassades à Souissi",
+        "ar": "فيلا في حي السفارات بالسويسي",
+        "en": "Embassy-district villa in Souissi"
+      },
+      "description": {
+        "fr": "Villa classique dans le quartier diplomatique le plus recherché de Rabat, sur un terrain paysager de 1 400 m². Grandes pièces de réception, cinq chambres, logement du personnel et piscine. Proche de l'École américaine et du Royal Golf Dar Es Salam.",
+        "ar": "فيلا كلاسيكية في أرقى حي دبلوماسي بالرباط، على أرض منسقة مساحتها 1400 م². قاعات استقبال واسعة، وخمس غرف نوم، ومسكن للخدم، ومسبح. قريبة من المدرسة الأمريكية والغولف الملكي دار السلام.",
+        "en": "Classic villa in the most sought-after diplomatic area of Rabat, on a 1,400 m² landscaped lot. Large reception rooms, five bedrooms, staff accommodation and pool. Close to the American School and Royal Golf Dar Es Salam."
+      },
+      "transaction_type": "sale",
+      "property_type": "villa",
+      "price": 8500000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 520,
+      "land_area": 1400,
+      "bedrooms": 5,
+      "bathrooms": 4,
+      "floor": null,
+      "year_built": 2008,
+      "parking_spaces": 3,
+      "is_furnished": false,
+      "city": "rabat",
+      "neighborhood": {
+        "fr": "Souissi",
+        "ar": "السويسي",
+        "en": "Souissi"
+      },
+      "address": {
+        "fr": "Souissi, Rabat",
+        "ar": "السويسي، الرباط",
+        "en": "Souissi, Rabat"
+      },
+      "latitude": 33.9802,
+      "longitude": -6.8298,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": true,
+      "rejection_reason": null,
+      "lister": "omar@capitalehabitat.ma",
+      "features": [
+        "swimming-pool",
+        "garden",
+        "security",
+        "heating",
+        "fireplace",
+        "equipped-kitchen",
+        "double-glazing"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 56,
+      "views_count": 1627
+    },
+    {
+      "reference": "IMM-2026-004212",
+      "title": {
+        "fr": "Appartement moderne de 3 chambres à Agdal",
+        "ar": "شقة عصرية بثلاث غرف نوم في أكدال",
+        "en": "Modern 3-bedroom apartment in Agdal"
+      },
+      "description": {
+        "fr": "Appartement bien entretenu sur l'avenue de France, à deux pas du tramway, des cafés et de la gare de Rabat-Agdal. Trois chambres, séjour ensoleillé et cuisine séparée. Parking en sous-sol inclus.",
+        "ar": "شقة في حالة جيدة بشارع فرنسا، على بعد خطوات من الترامواي والمقاهي ومحطة قطار الرباط أكدال. ثلاث غرف نوم، وصالون مشمس، ومطبخ مستقل، مع موقف سيارات تحت أرضي.",
+        "en": "Well-maintained apartment on Avenue de France, steps from the tram, cafés and Agdal train station. Three bedrooms, a sunny living room and separate kitchen. Underground parking included."
+      },
+      "transaction_type": "rent",
+      "property_type": "apartment",
+      "price": 9500,
+      "currency": "MAD",
+      "rent_period": "month",
+      "surface_area": 130,
+      "land_area": null,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floor": 3,
+      "year_built": 2015,
+      "parking_spaces": 1,
+      "is_furnished": false,
+      "city": "rabat",
+      "neighborhood": {
+        "fr": "Agdal",
+        "ar": "أكدال",
+        "en": "Agdal"
+      },
+      "address": {
+        "fr": "Agdal, Rabat",
+        "ar": "أكدال، الرباط",
+        "en": "Agdal, Rabat"
+      },
+      "latitude": 33.9972,
+      "longitude": -6.8502,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "omar@capitalehabitat.ma",
+      "features": [
+        "elevator",
+        "parking",
+        "intercom",
+        "equipped-kitchen",
+        "double-glazing"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 1,
+      "views_count": 1764
+    },
+    {
+      "reference": "IMM-2026-004213",
+      "title": {
+        "fr": "Appartement neuf de 2 chambres à Hay Riad",
+        "ar": "شقة جديدة بغرفتي نوم في حي الرياض",
+        "en": "New-build 2-bedroom flat in Hay Riad"
+      },
+      "description": {
+        "fr": "Appartement neuf dans une résidence fermée, près du quartier d'affaires Mahaj Riad. Finitions haut de gamme, balcon exposé ouest et parking sécurisé en sous-sol. Prêt à habiter.",
+        "ar": "شقة جديدة كلياً في إقامة مغلقة قرب حي الأعمال محج الرياض. تشطيبات راقية، وشرفة موجهة نحو الغرب، وموقف سيارات آمن تحت أرضي. جاهزة للسكن فوراً.",
+        "en": "Brand-new apartment in a gated residence near Mahaj Riad business district. High-end finishes, west-facing balcony and secure underground parking. Ready to move in."
+      },
+      "transaction_type": "sale",
+      "property_type": "apartment",
+      "price": 1650000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 105,
+      "land_area": null,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floor": 2,
+      "year_built": 2025,
+      "parking_spaces": 1,
+      "is_furnished": false,
+      "city": "rabat",
+      "neighborhood": {
+        "fr": "Hay Riad",
+        "ar": "حي الرياض",
+        "en": "Hay Riad"
+      },
+      "address": {
+        "fr": "Hay Riad, Rabat",
+        "ar": "حي الرياض، الرباط",
+        "en": "Hay Riad, Rabat"
+      },
+      "latitude": 33.9602,
+      "longitude": -6.8705,
+      "status": "available",
+      "moderation_status": "pending",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "omar@capitalehabitat.ma",
+      "features": [
+        "elevator",
+        "parking",
+        "security",
+        "intercom",
+        "fiber"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 6,
+      "views_count": 1901
+    },
+    {
+      "reference": "IMM-2026-004214",
+      "title": {
+        "fr": "Appartement vue mer à Malabata",
+        "ar": "شقة مطلة على البحر في ملاباطا",
+        "en": "Sea-view apartment in Malabata"
+      },
+      "description": {
+        "fr": "Face à la baie de Tanger, cet appartement offre une grande terrasse avec vue jusqu'aux côtes espagnoles. Résidence avec piscine et sécurité 24h/24, à cinq minutes de la gare TGV et de Tanger City Center.",
+        "ar": "تواجه هذه الشقة خليج طنجة، وتتميز بشرفة واسعة تمتد إطلالتها إلى السواحل الإسبانية. إقامة بمسبح وحراسة على مدار الساعة، على بعد خمس دقائق من محطة القطار فائق السرعة وطنجة سيتي سنتر.",
+        "en": "Facing the Bay of Tangier, this apartment offers a large terrace with views to the Spanish coast. Residence with pool and 24/7 security, five minutes from the TGV station and Tanger City Center."
+      },
+      "transaction_type": "sale",
+      "property_type": "apartment",
+      "price": 1950000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 118,
+      "land_area": null,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floor": 5,
+      "year_built": 2020,
+      "parking_spaces": 1,
+      "is_furnished": false,
+      "city": "tangier",
+      "neighborhood": {
+        "fr": "Malabata",
+        "ar": "ملاباطا",
+        "en": "Malabata"
+      },
+      "address": {
+        "fr": "Malabata, Tanger",
+        "ar": "ملاباطا، طنجة",
+        "en": "Malabata, Tangier"
+      },
+      "latitude": 35.7752,
+      "longitude": -5.7748,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": true,
+      "rejection_reason": null,
+      "lister": "youssef@gmail.com",
+      "features": [
+        "sea-view",
+        "terrace",
+        "swimming-pool",
+        "elevator",
+        "security",
+        "parking"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 11,
+      "views_count": 238
+    },
+    {
+      "reference": "IMM-2026-004215",
+      "title": {
+        "fr": "Villa sur la falaise près du Cap Spartel",
+        "ar": "فيلا على الجرف قرب رأس سبارطيل",
+        "en": "Clifftop villa near Cap Spartel"
+      },
+      "description": {
+        "fr": "Villa perchée au-dessus de l'Atlantique près du phare du Cap Spartel, entourée d'une forêt de pins. Quatre suites, séjour face à la mer avec cheminée et piscine à débordement.",
+        "ar": "فيلا تعلو المحيط الأطلسي قرب منارة رأس سبارطيل وتحيط بها غابة الصنوبر. أربعة أجنحة، وصالون بمدفأة يواجه البحر، ومسبح لا متناهٍ.",
+        "en": "Villa perched above the Atlantic near the Cap Spartel lighthouse, surrounded by pine forest. Four suites, sea-facing living room with fireplace and an overflow pool."
+      },
+      "transaction_type": "sale",
+      "property_type": "villa",
+      "price": 7400000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 410,
+      "land_area": 1800,
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "floor": null,
+      "year_built": 2012,
+      "parking_spaces": 2,
+      "is_furnished": false,
+      "city": "tangier",
+      "neighborhood": {
+        "fr": "Cap Spartel",
+        "ar": "رأس سبارطيل",
+        "en": "Cap Spartel"
+      },
+      "address": {
+        "fr": "Cap Spartel, Tanger",
+        "ar": "رأس سبارطيل، طنجة",
+        "en": "Cap Spartel, Tangier"
+      },
+      "latitude": 35.788,
+      "longitude": -5.908,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "youssef@gmail.com",
+      "features": [
+        "sea-view",
+        "swimming-pool",
+        "garden",
+        "security",
+        "fireplace",
+        "heating"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 16,
+      "views_count": 375
+    },
+    {
+      "reference": "IMM-2026-004216",
+      "title": {
+        "fr": "Appartement en première ligne de golf à Taghazout Bay",
+        "ar": "شقة على واجهة ملعب الغولف في خليج تغازوت",
+        "en": "Golf-front apartment in Taghazout Bay"
+      },
+      "description": {
+        "fr": "Appartement prêt pour les vacances, donnant sur le golf de Tazegzout avec échappées sur l'océan. Accès aux piscines, à la salle de sport et au beach club du resort. Gestion locative disponible.",
+        "ar": "شقة جاهزة لقضاء العطل تطل على ملعب غولف تازكزوت مع لمحات من المحيط. تتيح الاستفادة من مسابح المنتجع وقاعة الرياضة والنادي الشاطئي. خدمة تدبير الكراء متوفرة.",
+        "en": "Holiday-ready apartment overlooking the Tazegzout golf course with glimpses of the ocean. Access to resort pools, gym and beach club. Rental management available."
+      },
+      "transaction_type": "sale",
+      "property_type": "apartment",
+      "price": 2300000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 112,
+      "land_area": null,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floor": 1,
+      "year_built": 2023,
+      "parking_spaces": 1,
+      "is_furnished": true,
+      "city": "agadir",
+      "neighborhood": {
+        "fr": "Taghazout Bay",
+        "ar": "خليج تغازوت",
+        "en": "Taghazout Bay"
+      },
+      "address": {
+        "fr": "Taghazout Bay, Agadir",
+        "ar": "خليج تغازوت، أكادير",
+        "en": "Taghazout Bay, Agadir"
+      },
+      "latitude": 30.5452,
+      "longitude": -9.7002,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "youssef@gmail.com",
+      "features": [
+        "swimming-pool",
+        "sea-view",
+        "terrace",
+        "gym",
+        "security",
+        "air-conditioning"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 21,
+      "views_count": 512
+    },
+    {
+      "reference": "IMM-2026-004217",
+      "title": {
+        "fr": "Studio-appartement en bord de mer à Founty",
+        "ar": "شقة استوديو على شاطئ البحر في فونتي",
+        "en": "Beachfront studio-apartment in Founty"
+      },
+      "description": {
+        "fr": "Appartement d'une chambre entièrement meublé, à quelques pas de la promenade de la plage. Résidence avec piscine et parking, idéale pour une location longue durée.",
+        "ar": "شقة بغرفة نوم واحدة مفروشة بالكامل، على بعد خطوات من كورنيش الشاطئ. إقامة بمسبح وموقف سيارات، مثالية للكراء طويل الأمد.",
+        "en": "Fully furnished one-bedroom apartment a few steps from the beach promenade. Residence with pool and parking, ideal for a long-stay rental."
+      },
+      "transaction_type": "rent",
+      "property_type": "apartment",
+      "price": 7000,
+      "currency": "MAD",
+      "rent_period": "month",
+      "surface_area": 65,
+      "land_area": null,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "floor": 3,
+      "year_built": 2019,
+      "parking_spaces": 1,
+      "is_furnished": true,
+      "city": "agadir",
+      "neighborhood": {
+        "fr": "Founty",
+        "ar": "فونتي",
+        "en": "Founty"
+      },
+      "address": {
+        "fr": "Founty, Agadir",
+        "ar": "فونتي، أكادير",
+        "en": "Founty, Agadir"
+      },
+      "latitude": 30.4002,
+      "longitude": -9.5898,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "youssef@gmail.com",
+      "features": [
+        "sea-view",
+        "swimming-pool",
+        "air-conditioning",
+        "elevator"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 26,
+      "views_count": 649
+    },
+    {
+      "reference": "IMM-2026-004218",
+      "title": {
+        "fr": "Villa avec jardin à Fès, route d'Imouzzer",
+        "ar": "فيلا بحديقة في فاس على طريق إيموزار",
+        "en": "Fès villa with garden on Route d'Imouzzer"
+      },
+      "description": {
+        "fr": "Villa familiale confortable avec jardin arboré dans un secteur résidentiel de Fès. Quatre chambres, grand salon avec cheminée et studio indépendant.",
+        "ar": "فيلا عائلية مريحة بحديقة مكتملة النمو في حي سكني بفاس. أربع غرف نوم، وصالون كبير بمدفأة، واستوديو مستقل.",
+        "en": "Comfortable family villa with mature garden in a residential area of Fès. Four bedrooms, large living room with fireplace and independent studio."
+      },
+      "transaction_type": "sale",
+      "property_type": "villa",
+      "price": 3900000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 350,
+      "land_area": 900,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "floor": null,
+      "year_built": 2010,
+      "parking_spaces": 2,
+      "is_furnished": false,
+      "city": "fes",
+      "neighborhood": {
+        "fr": "Route d'Imouzzer",
+        "ar": "طريق إيموزار",
+        "en": "Route d'Imouzzer"
+      },
+      "address": {
+        "fr": "Route d'Imouzzer, Fès",
+        "ar": "طريق إيموزار، فاس",
+        "en": "Route d'Imouzzer, Fès"
+      },
+      "latitude": 33.9952,
+      "longitude": -5.0002,
+      "status": "available",
+      "moderation_status": "rejected",
+      "is_featured": false,
+      "rejection_reason": {
+        "fr": "Les photos ne correspondent pas à la description du bien ; veuillez téléverser des photos de la villa concernée.",
+        "ar": "الصور لا تطابق وصف العقار، يرجى تحميل صور الفيلا المعنية.",
+        "en": "Photos do not match the property description; please upload photos of the actual villa."
+      },
+      "lister": "youssef@gmail.com",
+      "features": [
+        "garden",
+        "heating",
+        "fireplace",
+        "equipped-kitchen"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 31,
+      "views_count": 786
+    },
+    {
+      "reference": "IMM-2026-004219",
+      "title": {
+        "fr": "Local commercial d'angle sur le boulevard Mohammed V",
+        "ar": "محل تجاري ركني في شارع محمد الخامس",
+        "en": "Corner retail unit on Boulevard Mohammed V"
+      },
+      "description": {
+        "fr": "Boutique d'angle Art déco à forte visibilité, avec 12 m de façade et une réserve en mezzanine, sur le boulevard historique de Casablanca, au pied du tramway.",
+        "ar": "محل ركني بطراز آرت ديكو ذو موقع بارز، بواجهة طولها 12 متراً ومخزن في الطابق الوسيط، على الشارع التاريخي للدار البيضاء بمحاذاة خط الترامواي.",
+        "en": "High-visibility Art Deco corner shop with 12 m of frontage and mezzanine storage, on Casablanca's historic boulevard next to the tram line."
+      },
+      "transaction_type": "sale",
+      "property_type": "commercial",
+      "price": 3400000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 180,
+      "land_area": null,
+      "bedrooms": null,
+      "bathrooms": 1,
+      "floor": 0,
+      "year_built": 1950,
+      "parking_spaces": 0,
+      "is_furnished": false,
+      "city": "casablanca",
+      "neighborhood": {
+        "fr": "Centre-ville",
+        "ar": "وسط المدينة",
+        "en": "Centre-ville"
+      },
+      "address": {
+        "fr": "Centre-ville, Casablanca",
+        "ar": "وسط المدينة، الدار البيضاء",
+        "en": "Centre-ville, Casablanca"
+      },
+      "latitude": 33.5955,
+      "longitude": -7.6172,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "karim@atlasprestige.ma",
+      "features": [
+        "air-conditioning",
+        "security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 36,
+      "views_count": 923
+    },
+    {
+      "reference": "IMM-2026-004220",
+      "title": {
+        "fr": "Maison en bord de mer à Diabat, Essaouira",
+        "ar": "منزل على الواجهة البحرية بديابات في الصويرة",
+        "en": "Seafront house in Essaouira's Diabat"
+      },
+      "description": {
+        "fr": "Maison blanchie à la chaux dans les dunes de Diabat, à quelques minutes du golf de Mogador et de la plage de kitesurf. Trois chambres, terrasse sur le toit et cheminée à bois.",
+        "ar": "منزل أبيض مطلي بالجير وسط كثبان ديابات، على بعد دقائق من غولف موكادور وشاطئ ركوب الأمواج الشراعي. ثلاث غرف نوم، وسطح، ومدفأة حطب.",
+        "en": "Whitewashed house in the Diabat dunes, minutes from the Mogador golf and the kitesurf beach. Three bedrooms, rooftop terrace and wood-burning fireplace."
+      },
+      "transaction_type": "sale",
+      "property_type": "villa",
+      "price": 3200000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 240,
+      "land_area": 600,
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floor": null,
+      "year_built": 2016,
+      "parking_spaces": 1,
+      "is_furnished": false,
+      "city": "essaouira",
+      "neighborhood": {
+        "fr": "Diabat",
+        "ar": "ديابات",
+        "en": "Diabat"
+      },
+      "address": {
+        "fr": "Diabat, Essaouira",
+        "ar": "ديابات، الصويرة",
+        "en": "Diabat, Essaouira"
+      },
+      "latitude": 31.492,
+      "longitude": -9.752,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "youssef@gmail.com",
+      "features": [
+        "sea-view",
+        "terrace",
+        "garden",
+        "fireplace"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 41,
+      "views_count": 1060
+    },
+    {
+      "reference": "IMM-2026-004221",
+      "title": {
+        "fr": "Riad restauré au cœur de Fès el-Bali",
+        "ar": "رياض مرمم في قلب فاس البالي",
+        "en": "Restored riad in the heart of Fes el-Bali"
+      },
+      "description": {
+        "fr": "Demeure fassie restaurée par des artisans locaux : zellige, plâtre sculpté et cèdre peint autour d'un patio avec fontaine. Cinq chambres avec salles de bains, salon d'hiver avec cheminée et terrasse dominant la médina. À quelques minutes à pied de Bab Boujloud.",
+        "ar": "دار فاسية رممها حرفيون محليون: زليج وجبص منقوش وخشب أرز مزخرف حول فناء تتوسطه نافورة. خمس غرف بحماماتها، وصالون شتوي بمدفأة، وسطح يطل على المدينة العتيقة. على بعد دقائق مشياً من باب بوجلود.",
+        "en": "Fassi house restored by local craftsmen: zellige, carved plaster and painted cedar around a patio with fountain. Five bedrooms with bathrooms, a winter lounge with fireplace and a terrace overlooking the medina. A few minutes on foot from Bab Boujloud."
+      },
+      "transaction_type": "sale",
+      "property_type": "riad",
+      "price": 3600000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 320,
+      "land_area": 190,
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "floor": null,
+      "year_built": 1900,
+      "parking_spaces": 0,
+      "is_furnished": true,
+      "city": "fes",
+      "neighborhood": {
+        "fr": "Fès el-Bali",
+        "ar": "فاس البالي",
+        "en": "Fes el-Bali"
+      },
+      "address": {
+        "fr": "Fès el-Bali, Fès",
+        "ar": "فاس البالي، فاس",
+        "en": "Fes el-Bali, Fez"
+      },
+      "latitude": 34.0628,
+      "longitude": -4.9795,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": true,
+      "rejection_reason": null,
+      "lister": "claire.dumont@outlook.fr",
+      "features": [
+        "terrace",
+        "fireplace",
+        "hammam",
+        "fiber"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 46,
+      "views_count": 1197
+    },
+    {
+      "reference": "IMM-2026-004222",
+      "title": {
+        "fr": "Appartement rénové près de la Tour Hassan",
+        "ar": "شقة مجددة قرب صومعة حسان",
+        "en": "Renovated apartment near the Hassan Tower"
+      },
+      "description": {
+        "fr": "Appartement entièrement rénové dans un immeuble de caractère du quartier Hassan, à deux pas de la Tour Hassan et du tramway. Trois chambres, séjour lumineux avec vue dégagée et cuisine équipée.",
+        "ar": "شقة مجددة بالكامل في عمارة ذات طابع مميز بحي حسان، على بعد خطوات من صومعة حسان والترامواي. ثلاث غرف نوم، وصالون مضيء بإطلالة مفتوحة، ومطبخ مجهز.",
+        "en": "Fully renovated apartment in a character building in the Hassan district, steps from the Hassan Tower and the tram. Three bedrooms, a bright living room with open views and an equipped kitchen."
+      },
+      "transaction_type": "sale",
+      "property_type": "apartment",
+      "price": 1850000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 110,
+      "land_area": null,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floor": 2,
+      "year_built": 1955,
+      "parking_spaces": 0,
+      "is_furnished": false,
+      "city": "rabat",
+      "neighborhood": {
+        "fr": "Hassan",
+        "ar": "حسان",
+        "en": "Hassan"
+      },
+      "address": {
+        "fr": "Hassan, Rabat",
+        "ar": "حسان، الرباط",
+        "en": "Hassan, Rabat"
+      },
+      "latitude": 34.0214,
+      "longitude": -6.8244,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "claire.dumont@outlook.fr",
+      "features": [
+        "city-view",
+        "elevator",
+        "air-conditioning",
+        "equipped-kitchen"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 51,
+      "views_count": 1334
+    },
+    {
+      "reference": "IMM-2026-004223",
+      "title": {
+        "fr": "Appartement avec vue mer sur la corniche de Tanger",
+        "ar": "شقة بإطلالة على البحر في كورنيش طنجة",
+        "en": "Sea-view apartment on the Tangier corniche"
+      },
+      "description": {
+        "fr": "Appartement meublé en étage élevé face à la marina, avec vue sur la baie de Tanger. Deux chambres, grand balcon, résidence sécurisée avec piscine, salle de sport et parking.",
+        "ar": "شقة مفروشة في طابق مرتفع قبالة المارينا، تطل على خليج طنجة. غرفتا نوم وشرفة واسعة، داخل إقامة محروسة بها مسبح وقاعة رياضة وموقف سيارات.",
+        "en": "Furnished high-floor apartment facing the marina, with views over the Bay of Tangier. Two bedrooms, a large balcony, and a secure residence with pool, gym and parking."
+      },
+      "transaction_type": "sale",
+      "property_type": "apartment",
+      "price": 2450000,
+      "currency": "MAD",
+      "rent_period": null,
+      "surface_area": 128,
+      "land_area": null,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floor": 8,
+      "year_built": 2018,
+      "parking_spaces": 1,
+      "is_furnished": true,
+      "city": "tangier",
+      "neighborhood": {
+        "fr": "Corniche",
+        "ar": "الكورنيش",
+        "en": "Corniche"
+      },
+      "address": {
+        "fr": "Corniche, Tanger",
+        "ar": "الكورنيش، طنجة",
+        "en": "Corniche, Tangier"
+      },
+      "latitude": 35.7765,
+      "longitude": -5.795,
+      "status": "available",
+      "moderation_status": "approved",
+      "is_featured": false,
+      "rejection_reason": null,
+      "lister": "claire.dumont@outlook.fr",
+      "features": [
+        "sea-view",
+        "swimming-pool",
+        "gym",
+        "concierge",
+        "parking",
+        "security",
+        "air-conditioning"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80"
+      ],
+      "days_ago": 56,
+      "views_count": 1471
+    }
+  ],
+  "leads": [
+    {
+      "name": "Hamza Ouazzani",
+      "email": "hamza.ouazzani@gmail.com",
+      "phone": "+212661908877",
+      "message": {
+        "fr": "Bonjour, le bien est-il toujours disponible ? J'aimerais organiser une visite samedi matin si possible.",
+        "ar": "السلام عليكم، هل ما زال العقار متوفراً؟ أود تحديد موعد للزيارة صباح السبت إن أمكن.",
+        "en": "Hello, is the property still available? I would like to schedule a visit this Saturday morning if possible."
+      }
+    },
+    {
+      "name": "Sarah Mitchell",
+      "email": "sarah.mitchell@gmail.com",
+      "phone": "+447700900123",
+      "message": {
+        "fr": "Bonjour, nous nous installons au Maroc en mars avec deux enfants. Pourriez-vous nous indiquer les charges mensuelles et si le prix est négociable ?",
+        "ar": "مرحباً، سننتقل للعيش في المغرب في شهر مارس رفقة طفلين. هل يمكنكم إخبارنا بالتكاليف الشهرية وهل الثمن قابل للتفاوض؟",
+        "en": "Hello, we are relocating to Morocco in March with two children. Could you share the monthly charges and whether the price is negotiable?"
+      }
+    },
+    {
+      "name": "Rachid Benkirane",
+      "email": "r.benkirane@outlook.com",
+      "phone": "+212662450918",
+      "message": {
+        "fr": "Je suis intéressé. Est-ce que le titre foncier est disponible et pouvez-vous m'envoyer le plan ?",
+        "ar": "أنا مهتم بالعقار. هل الرسم العقاري متوفر؟ وهل يمكنكم إرسال التصميم؟",
+        "en": "I am interested. Is the title deed available, and could you send me the floor plan?"
+      }
+    },
+    {
+      "name": "Amina El Fassi",
+      "email": "amina.elfassi@gmail.com",
+      "phone": "+212670118822",
+      "message": {
+        "fr": "Bonjour, j'ai un accord de principe pour un crédit immobilier chez CIH Bank. Quand puis-je visiter l'appartement ?",
+        "ar": "السلام عليكم، حصلت على موافقة مبدئية على قرض عقاري من بنك CIH. متى يمكنني زيارة الشقة؟",
+        "en": "Hi, I am pre-approved for a mortgage with CIH Bank. When could I visit the apartment?"
+      }
+    },
+    {
+      "name": "Thomas Laurent",
+      "email": "thomas.laurent@free.fr",
+      "phone": "+33645127788",
+      "message": {
+        "fr": "Bonjour, nous cherchons une résidence secondaire. Le bien est-il vendu meublé ?",
+        "ar": "مرحباً، نبحث عن إقامة ثانوية. هل يُباع العقار مفروشاً؟",
+        "en": "Hello, we are looking for a second home. Is the property sold furnished?"
+      }
+    },
+    {
+      "name": "Khadija Sabri",
+      "email": "k.sabri@gmail.com",
+      "phone": "+212655320014",
+      "message": {
+        "fr": "Le parking est-il inclus dans le prix ? Et à quel étage se trouve exactement l'appartement ?",
+        "ar": "هل موقف السيارة مشمول في الثمن؟ وفي أي طابق توجد الشقة بالضبط؟",
+        "en": "Is parking included in the price? Also, which floor is the apartment on exactly?"
+      }
+    },
+    {
+      "name": "Adil Mansouri",
+      "email": "adil.mansouri@gmail.com",
+      "phone": null,
+      "message": {
+        "fr": "Contact établi via WhatsApp.",
+        "ar": "تم التواصل عبر واتساب.",
+        "en": "Contacted via WhatsApp."
+      }
+    }
+  ]
+}
