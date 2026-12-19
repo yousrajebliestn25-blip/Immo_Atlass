@@ -1,0 +1,78 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: uploads
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: backend
+  ports:
+    - port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      securityContext:
+        fsGroup: 33
+      initContainers:
+        - name: migrate
+          image: immo-atlas-backend
+          command: ["php", "artisan", "migrate", "--force"]
+          envFrom: &envFrom
+            - configMapRef:
+                name: backend-config
+            - secretRef:
+                name: immo-atlas-secrets
+      containers:
+        - name: api
+          image: immo-atlas-backend
+          envFrom: *envFrom
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /up
+              port: 80
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /up
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          volumeMounts: &mounts
+            - name: uploads
+              mountPath: /var/www/html/storage/app/public
+        - name: worker
+          image: immo-atlas-backend
+          command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=120"]
+          securityContext:
+            runAsUser: 33
+          envFrom: *envFrom
+          volumeMounts: *mounts
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: uploads

@@ -1,0 +1,547 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_migrations_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: migrations
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE migrations (
+                id int unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                migration varchar(255) NOT NULL,
+                batch int NOT NULL
+              );
+
+  - changeSet:
+      id: 0001_01_01_000000_create_users_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: users
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE users (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                name varchar(255) NOT NULL,
+                email varchar(255) NOT NULL,
+                email_verified_at timestamp NULL,
+                password varchar(255) NOT NULL,
+                remember_token varchar(100) NULL,
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                UNIQUE KEY users_email_unique (email)
+              );
+              CREATE TABLE password_reset_tokens (
+                email varchar(255) NOT NULL PRIMARY KEY,
+                token varchar(255) NOT NULL,
+                created_at timestamp NULL
+              );
+              CREATE TABLE sessions (
+                id varchar(255) NOT NULL PRIMARY KEY,
+                user_id bigint unsigned NULL,
+                ip_address varchar(45) NULL,
+                user_agent text NULL,
+                payload longtext NOT NULL,
+                last_activity int NOT NULL,
+                KEY sessions_user_id_index (user_id),
+                KEY sessions_last_activity_index (last_activity)
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('0001_01_01_000000_create_users_table', 1);
+
+  - changeSet:
+      id: 0001_01_01_000001_create_cache_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: cache
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE cache (
+                `key` varchar(255) NOT NULL PRIMARY KEY,
+                value mediumtext NOT NULL,
+                expiration bigint NOT NULL,
+                KEY cache_expiration_index (expiration)
+              );
+              CREATE TABLE cache_locks (
+                `key` varchar(255) NOT NULL PRIMARY KEY,
+                owner varchar(255) NOT NULL,
+                expiration bigint NOT NULL,
+                KEY cache_locks_expiration_index (expiration)
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('0001_01_01_000001_create_cache_table', 1);
+
+  - changeSet:
+      id: 0001_01_01_000002_create_jobs_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: jobs
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE jobs (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                queue varchar(255) NOT NULL,
+                payload longtext NOT NULL,
+                attempts smallint unsigned NOT NULL,
+                reserved_at int unsigned NULL,
+                available_at int unsigned NOT NULL,
+                created_at int unsigned NOT NULL,
+                KEY jobs_queue_index (queue)
+              );
+              CREATE TABLE job_batches (
+                id varchar(255) NOT NULL PRIMARY KEY,
+                name varchar(255) NOT NULL,
+                total_jobs int NOT NULL,
+                pending_jobs int NOT NULL,
+                failed_jobs int NOT NULL,
+                failed_job_ids longtext NOT NULL,
+                options mediumtext NULL,
+                cancelled_at int NULL,
+                created_at int NOT NULL,
+                finished_at int NULL
+              );
+              CREATE TABLE failed_jobs (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                uuid varchar(255) NOT NULL,
+                connection varchar(255) NOT NULL,
+                queue varchar(255) NOT NULL,
+                payload longtext NOT NULL,
+                exception longtext NOT NULL,
+                failed_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE KEY failed_jobs_uuid_unique (uuid),
+                KEY failed_jobs_connection_queue_failed_at_index (connection, queue, failed_at)
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('0001_01_01_000002_create_jobs_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000100_create_roles_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: roles
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE roles (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                name varchar(50) NOT NULL,
+                slug varchar(50) NOT NULL,
+                description varchar(255) NULL,
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                UNIQUE KEY roles_slug_unique (slug)
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000100_create_roles_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000110_create_cities_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: cities
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE cities (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                name varchar(100) NOT NULL,
+                slug varchar(120) NOT NULL,
+                region varchar(120) NULL,
+                country_code char(2) NOT NULL DEFAULT 'MA',
+                latitude decimal(10,7) NOT NULL,
+                longitude decimal(10,7) NOT NULL,
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                UNIQUE KEY cities_slug_unique (slug),
+                KEY cities_country_code_index (country_code)
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000110_create_cities_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000120_add_role_and_profile_to_users_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: users
+                columnName: role_id
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE users
+                ADD role_id bigint unsigned NOT NULL AFTER id,
+                ADD agency_id bigint unsigned NULL AFTER role_id,
+                ADD phone varchar(30) NULL AFTER email,
+                ADD whatsapp varchar(30) NULL AFTER phone,
+                ADD avatar_path varchar(255) NULL AFTER whatsapp,
+                ADD is_active tinyint(1) NOT NULL DEFAULT 1 AFTER password,
+                ADD last_login_at timestamp NULL AFTER email_verified_at,
+                ADD deleted_at timestamp NULL,
+                ADD CONSTRAINT users_role_id_foreign FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE RESTRICT,
+                ADD KEY users_role_id_is_active_index (role_id, is_active);
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000120_add_role_and_profile_to_users_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000130_create_agencies_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: agencies
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE agencies (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                owner_id bigint unsigned NOT NULL,
+                city_id bigint unsigned NULL,
+                name varchar(150) NOT NULL,
+                slug varchar(170) NOT NULL,
+                registration_number varchar(30) NULL,
+                description text NULL,
+                logo_path varchar(255) NULL,
+                phone varchar(30) NULL,
+                email varchar(255) NULL,
+                website varchar(255) NULL,
+                address varchar(255) NULL,
+                is_verified tinyint(1) NOT NULL DEFAULT 0,
+                verified_at timestamp NULL,
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                deleted_at timestamp NULL,
+                UNIQUE KEY agencies_owner_id_unique (owner_id),
+                UNIQUE KEY agencies_slug_unique (slug),
+                CONSTRAINT agencies_owner_id_foreign FOREIGN KEY (owner_id) REFERENCES users (id) ON DELETE CASCADE,
+                CONSTRAINT agencies_city_id_foreign FOREIGN KEY (city_id) REFERENCES cities (id) ON DELETE SET NULL
+              );
+              ALTER TABLE users ADD CONSTRAINT users_agency_id_foreign FOREIGN KEY (agency_id) REFERENCES agencies (id) ON DELETE SET NULL;
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000130_create_agencies_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000200_create_properties_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: properties
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE properties (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                reference varchar(20) NOT NULL,
+                slug varchar(200) NOT NULL,
+                user_id bigint unsigned NOT NULL,
+                agency_id bigint unsigned NULL,
+                city_id bigint unsigned NOT NULL,
+                title varchar(160) NOT NULL,
+                description text NOT NULL,
+                transaction_type enum('sale','rent') NOT NULL,
+                property_type enum('apartment','villa','riad','commercial') NOT NULL,
+                price decimal(14,2) NOT NULL,
+                currency char(3) NOT NULL DEFAULT 'MAD',
+                rent_period enum('month','week','day') NULL,
+                surface_area decimal(10,2) NULL,
+                land_area decimal(12,2) NULL,
+                bedrooms tinyint unsigned NULL,
+                bathrooms tinyint unsigned NULL,
+                floor smallint NULL,
+                year_built smallint unsigned NULL,
+                parking_spaces tinyint unsigned NOT NULL DEFAULT 0,
+                is_furnished tinyint(1) NOT NULL DEFAULT 0,
+                address varchar(255) NULL,
+                neighborhood varchar(120) NULL,
+                latitude decimal(10,7) NOT NULL,
+                longitude decimal(10,7) NOT NULL,
+                status enum('available','sold','rented') NOT NULL DEFAULT 'available',
+                moderation_status enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+                rejection_reason varchar(500) NULL,
+                reviewed_by bigint unsigned NULL,
+                reviewed_at timestamp NULL,
+                published_at timestamp NULL,
+                is_featured tinyint(1) NOT NULL DEFAULT 0,
+                views_count int unsigned NOT NULL DEFAULT 0,
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                deleted_at timestamp NULL,
+                UNIQUE KEY properties_reference_unique (reference),
+                UNIQUE KEY properties_slug_unique (slug),
+                KEY idx_props_search (moderation_status, status, transaction_type, property_type, city_id, price),
+                KEY idx_props_geo (latitude, longitude),
+                KEY idx_props_owner (user_id, moderation_status),
+                KEY idx_props_agency (agency_id, status),
+                KEY idx_props_featured (is_featured, published_at),
+                KEY properties_bedrooms_index (bedrooms),
+                FULLTEXT KEY ft_props_text (title, description, neighborhood),
+                CONSTRAINT chk_props_price CHECK (price >= 0),
+                CONSTRAINT chk_props_lat CHECK (latitude BETWEEN -90 AND 90),
+                CONSTRAINT chk_props_lng CHECK (longitude BETWEEN -180 AND 180),
+                CONSTRAINT properties_user_id_foreign FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                CONSTRAINT properties_agency_id_foreign FOREIGN KEY (agency_id) REFERENCES agencies (id) ON DELETE SET NULL,
+                CONSTRAINT properties_city_id_foreign FOREIGN KEY (city_id) REFERENCES cities (id) ON DELETE RESTRICT,
+                CONSTRAINT properties_reviewed_by_foreign FOREIGN KEY (reviewed_by) REFERENCES users (id) ON DELETE SET NULL
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000200_create_properties_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000210_create_property_images_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: property_images
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE property_images (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                property_id bigint unsigned NOT NULL,
+                disk varchar(20) NOT NULL DEFAULT 'public',
+                path varchar(255) NOT NULL,
+                variants json NULL,
+                alt_text varchar(255) NULL,
+                width smallint unsigned NULL,
+                height smallint unsigned NULL,
+                size_bytes int unsigned NULL,
+                sort_order smallint unsigned NOT NULL DEFAULT 0,
+                is_cover tinyint(1) NOT NULL DEFAULT 0,
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                KEY property_images_property_id_sort_order_index (property_id, sort_order),
+                KEY property_images_property_id_is_cover_index (property_id, is_cover),
+                CONSTRAINT property_images_property_id_foreign FOREIGN KEY (property_id) REFERENCES properties (id) ON DELETE CASCADE
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000210_create_property_images_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000220_create_features_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: features
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE features (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                name varchar(80) NOT NULL,
+                slug varchar(100) NOT NULL,
+                icon varchar(50) NULL,
+                category enum('comfort','security','outdoor','building','view') NOT NULL DEFAULT 'comfort',
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                UNIQUE KEY features_slug_unique (slug)
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000220_create_features_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000230_create_feature_property_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: feature_property
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE feature_property (
+                feature_id bigint unsigned NOT NULL,
+                property_id bigint unsigned NOT NULL,
+                PRIMARY KEY (property_id, feature_id),
+                KEY feature_property_feature_id_index (feature_id),
+                CONSTRAINT feature_property_feature_id_foreign FOREIGN KEY (feature_id) REFERENCES features (id) ON DELETE CASCADE,
+                CONSTRAINT feature_property_property_id_foreign FOREIGN KEY (property_id) REFERENCES properties (id) ON DELETE CASCADE
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000230_create_feature_property_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000300_create_favorites_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: favorites
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE favorites (
+                user_id bigint unsigned NOT NULL,
+                property_id bigint unsigned NOT NULL,
+                created_at timestamp NULL,
+                PRIMARY KEY (user_id, property_id),
+                KEY favorites_property_id_index (property_id),
+                CONSTRAINT favorites_user_id_foreign FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+                CONSTRAINT favorites_property_id_foreign FOREIGN KEY (property_id) REFERENCES properties (id) ON DELETE CASCADE
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000300_create_favorites_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000310_create_inquiries_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: inquiries
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE inquiries (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                property_id bigint unsigned NOT NULL,
+                sender_id bigint unsigned NULL,
+                recipient_id bigint unsigned NOT NULL,
+                name varchar(120) NOT NULL,
+                email varchar(255) NOT NULL,
+                phone varchar(30) NULL,
+                message text NOT NULL,
+                channel enum('form','whatsapp','phone_reveal') NOT NULL DEFAULT 'form',
+                status enum('new','contacted','qualified','closed') NOT NULL DEFAULT 'new',
+                read_at timestamp NULL,
+                ip_address varchar(45) NULL,
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                KEY idx_inq_inbox (recipient_id, status, created_at),
+                KEY idx_inq_property (property_id, created_at),
+                CONSTRAINT inquiries_property_id_foreign FOREIGN KEY (property_id) REFERENCES properties (id) ON DELETE CASCADE,
+                CONSTRAINT inquiries_sender_id_foreign FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE SET NULL,
+                CONSTRAINT inquiries_recipient_id_foreign FOREIGN KEY (recipient_id) REFERENCES users (id) ON DELETE CASCADE
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000310_create_inquiries_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000400_create_moderation_logs_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: moderation_logs
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE moderation_logs (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                property_id bigint unsigned NOT NULL,
+                actor_id bigint unsigned NULL,
+                action enum('submitted','approved','rejected','resubmitted','unpublished') NOT NULL,
+                note varchar(500) NULL,
+                created_at timestamp NULL,
+                KEY moderation_logs_property_id_created_at_index (property_id, created_at),
+                KEY moderation_logs_action_created_at_index (action, created_at),
+                CONSTRAINT moderation_logs_property_id_foreign FOREIGN KEY (property_id) REFERENCES properties (id) ON DELETE CASCADE,
+                CONSTRAINT moderation_logs_actor_id_foreign FOREIGN KEY (actor_id) REFERENCES users (id) ON DELETE SET NULL
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000400_create_moderation_logs_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000410_create_property_views_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: property_views
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE property_views (
+                property_id bigint unsigned NOT NULL,
+                viewed_on date NOT NULL,
+                views int unsigned NOT NULL DEFAULT 0,
+                PRIMARY KEY (property_id, viewed_on),
+                KEY property_views_viewed_on_index (viewed_on),
+                CONSTRAINT property_views_property_id_foreign FOREIGN KEY (property_id) REFERENCES properties (id) ON DELETE CASCADE
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000410_create_property_views_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000500_create_personal_access_tokens_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: personal_access_tokens
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE personal_access_tokens (
+                id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                tokenable_type varchar(255) NOT NULL,
+                tokenable_id bigint unsigned NOT NULL,
+                name text NOT NULL,
+                token varchar(64) NOT NULL,
+                abilities text NULL,
+                last_used_at timestamp NULL,
+                expires_at timestamp NULL,
+                created_at timestamp NULL,
+                updated_at timestamp NULL,
+                UNIQUE KEY personal_access_tokens_token_unique (token),
+                KEY personal_access_tokens_tokenable_type_tokenable_id_index (tokenable_type, tokenable_id),
+                KEY personal_access_tokens_expires_at_index (expires_at)
+              );
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000500_create_personal_access_tokens_table', 1);
+
+  - changeSet:
+      id: 2026_12_13_000600_add_translations_columns
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: cities
+                columnName: translations
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE cities ADD translations json NULL;
+              ALTER TABLE features ADD translations json NULL;
+              ALTER TABLE agencies ADD translations json NULL;
+              ALTER TABLE properties ADD translations json NULL;
+              ALTER TABLE inquiries ADD translations json NULL;
+              ALTER TABLE moderation_logs ADD translations json NULL;
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_13_000600_add_translations_columns', 1);
+
+  - changeSet:
+      id: 2026_12_14_000100_add_address_to_users_table
+      author: immo-atlas
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: users
+                columnName: city_id
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE users
+                ADD city_id bigint unsigned NULL AFTER agency_id,
+                ADD address varchar(255) NULL AFTER whatsapp,
+                ADD CONSTRAINT users_city_id_foreign FOREIGN KEY (city_id) REFERENCES cities (id) ON DELETE SET NULL;
+              INSERT INTO migrations (migration, batch) VALUES ('2026_12_14_000100_add_address_to_users_table', 1);

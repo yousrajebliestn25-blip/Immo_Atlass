@@ -1,0 +1,10 @@
+node_modules/
+dist/
+vendor/
+.env
+backend/storage/*.key
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: immo-atlas
+
+resources:
+  - mysql.yaml
+  - backend.yaml
+  - frontend.yaml
+
+configMapGenerator:
+  - name: backend-config
+    literals:
+      - APP_NAME=Immo Atlas
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_URL=http://localhost:3000
+      - FRONTEND_URL=http://localhost:3000
+      - SANCTUM_STATEFUL_DOMAINS=localhost:3000
+      - DB_CONNECTION=mysql
+      - DB_HOST=mysql
+      - DB_DATABASE=immo_atlas
+      - DB_USERNAME=immo
+      - SESSION_DRIVER=database
+      - CACHE_STORE=database
+      - QUEUE_CONNECTION=database
+      - LOG_CHANNEL=stderr
+      - MAIL_MAILER=log
+
+images:
+  - name: immo-atlas-backend
+    newName: DOCKERHUB_USER/immo-atlas-backend
+    newTag: "1"
+  - name: immo-atlas-frontend
+    newName: DOCKERHUB_USER/immo-atlas-frontend
+    newTag: "1"

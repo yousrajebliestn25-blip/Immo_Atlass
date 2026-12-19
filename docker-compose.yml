@@ -1,0 +1,119 @@
+name: immo-atlas
+
+x-backend-env: &backend-env
+  APP_NAME: Immo Atlas
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_KEY: ${APP_KEY:?APP_KEY is required}
+  APP_URL: http://localhost:3000
+  FRONTEND_URL: http://localhost:3000
+  SANCTUM_STATEFUL_DOMAINS: localhost:3000
+  DB_CONNECTION: mysql
+  DB_HOST: mysql
+  DB_DATABASE: immo_atlas
+  DB_USERNAME: immo
+  DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  QUEUE_CONNECTION: database
+  LOG_CHANNEL: stderr
+  MAIL_MAILER: log
+
+services:
+  mysql:
+    image: mysql:8.4
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: immo_atlas
+      MYSQL_USER: immo
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD is required}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 5s
+      retries: 30
+      start_period: 20s
+
+  liquibase:
+    image: liquibase/liquibase:4.31
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      LIQUIBASE_COMMAND_URL: jdbc:mysql://mysql:3306/immo_atlas?allowPublicKeyRetrieval=true&useSSL=false
+      LIQUIBASE_COMMAND_USERNAME: immo
+      LIQUIBASE_COMMAND_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    volumes:
+      - ./db/changelog:/liquibase/changelog:ro
+    entrypoint: ["sh", "-c"]
+    command: ["lpm add mysql --global && liquibase --search-path=/liquibase --changelog-file=changelog/db.changelog-master.yaml update"]
+
+  backend:
+    build:
+      context: ./backend
+      target: production
+    image: immo-atlas-backend:latest
+    depends_on:
+      liquibase:
+        condition: service_completed_successfully
+    environment: *backend-env
+    command: ["sh", "-c", "php artisan migrate --force && exec apache2-foreground"]
+    volumes:
+      - uploads:/var/www/html/storage/app/public
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/up"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+
+  worker:
+    image: immo-atlas-backend:latest
+    pull_policy: never
+    user: www-data
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment: *backend-env
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=120"]
+    volumes:
+      - uploads:/var/www/html/storage/app/public
+    restart: unless-stopped
+
+  seed:
+    profiles: ["seed"]
+    build:
+      context: ./backend
+      target: test
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment: *backend-env
+    command: ["php", "artisan", "db:seed", "--force"]
+
+  frontend:
+    build: ./frontend
+    image: immo-atlas-frontend:latest
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+
+  blackbox:
+    image: prom/blackbox-exporter:latest
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  uploads:
